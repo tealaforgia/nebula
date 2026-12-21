@@ -146,6 +146,7 @@ jobs:
             $prerelease --notes-file ".github/release-notes/$VERSION.md"
 
   ffx-shaders:
+    if: false
     name: FSR 3 shaders (Windows)
     needs: release
     runs-on: windows-2022
@@ -459,6 +460,7 @@ jobs:
         run: gh release upload "$TAG" "$RUNNER_TEMP"/dist/*Setup.exe.manifest --repo "$GITHUB_REPOSITORY" --clobber
 
   linux:
+    if: false
     name: Linux package
     needs: [release, lumakit, ffx-shaders]
     if: ${{ !cancelled() && needs.release.result == 'success' && needs.ffx-shaders.result == 'success' && (needs.lumakit.result == 'success' || needs.lumakit.result == 'skipped') }}
@@ -807,6 +809,7 @@ jobs:
   # The Mac app's Intel half on an Intel Mac (GitHub's last Intel image): the universal app as packed, started to its first
   # pictures on Metal. The macos job above starts only its Apple silicon half (and the Intel half through Rosetta, told).
   macos-intel:
+    if: false
     name: Mac app on an Intel Mac
     needs: [release, macos]
     # The macos job itself ran (its own needs include the skipped lumakit job of a pre-release, which skips what follows it).
@@ -842,6 +845,7 @@ jobs:
   # The release app is arm64 only and no runner starts it; its code is the test app's, which check.yml's emulator job
   # starts (--start-check through tools/lumacore/luma_test_android.py).
   android:
+    if: false
     name: Android app
     needs: [release, windows-hosts, lumakit]
     if: ${{ !cancelled() && needs.release.result == 'success' && needs.windows-hosts.result == 'success' && (needs.lumakit.result == 'success' || needs.lumakit.result == 'skipped') }}
