@@ -847,7 +847,6 @@ jobs:
     if: false
     name: Android app
     needs: [release, windows-hosts, lumakit]
-    if: ${{ !cancelled() && needs.release.result == 'success' && needs.windows-hosts.result == 'success' && (needs.lumakit.result == 'success' || needs.lumakit.result == 'skipped') }}
     runs-on: windows-2022
     timeout-minutes: 300
     env:
